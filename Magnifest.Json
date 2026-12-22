@@ -1,0 +1,25 @@
+{
+  "name": "NEXORA-BMG-BUSINESS",
+  "short_name": "NEXORA-BMG",
+  "description": "Tout ton business dans une seule application : Ventes, Stock, Clients, Dettes, Factures, Caisse, Scanner, Photo, Convertisseur de monnaie.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#facc15",
+  "orientation": "portrait",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}￼Enter
