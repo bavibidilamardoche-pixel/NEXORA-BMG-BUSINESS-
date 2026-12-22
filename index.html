@@ -1,144 +1,79 @@
-1234
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA - Gestion Business Pro</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA-BMG-BUSINESS</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f1a;color:#fff;padding:15px;padding-bottom:90px}
-h1{text-align:center;color:#a855f7}
-.sub{text-align:center;opacity:.7;font-size:13px;margin-bottom:10px}
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.box{background:#1e1e2e;padding:14px;border-radius:12px;text-align:center}
-.box b{font-size:18px;display:block;margin-top:4px}
-.green b{color:#22c55e}.red b{color:#ef4444}.blue b{color:#00c6ff}.purple b{color:#a855f7}.orange b{color:#f59e0b}
-.tabs{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap}
-.tabs button{flex:1;padding:11px;border:none;border-radius:10px;background:#2a2a3a;color:#fff;font-weight:bold;min-width:70px}
-.tabs button.active{background:#a855f7}
-.card{background:#1e1e2e;padding:15px;border-radius:12px;margin-bottom:10px}
-input,select{width:100%;padding:12px;margin:6px 0;border:none;border-radius:8px;background:#2a2a3a;color:#fff}
-.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#a855f7;color:#fff;font-weight:bold;margin-top:5px}
-.btn-green{background:#22c55e}.btn-red{background:#ef4444}.btn-orange{background:#f59e0b}
-.item{display:flex;justify-content:space-between;align-items:center;background:#2a2a3a;padding:12px;border-radius:10px;margin:8px 0}
-.item small{opacity:.7}
-.del{background:#ef4444;border:none;color:#fff;padding:6px 10px;border-radius:6px}
-.pay{background:#22c55e;border:none;color:#fff;padding:6px 10px;border-radius:6px;margin-left:5px}
-.alert{background:#ef444433;border:1px solid #ef4444;padding:10px;border-radius:10px;margin:10px 0;text-align:center;font-weight:bold}
-.badge{background:#f59e0b;color:#000;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:bold}
-</style>
-</head>
-<body>
-<h1>NEXORA 💼 PRO</h1>
-<p class="sub">Gère ton business comme un pro - Brazzaville</p>
-
-<div id="alerteStock"></div>
-
-<div class="dash">
-<div class="box purple"><small>💰 Investissement Stock</small><b id="invest">0</b></div>
-<div class="box blue"><small>🛒 Ventes Totales</small><b id="ventesT">0</b></div>
-<div class="box red"><small>💸 Dépenses</small><b id="depT">0</b></div>
-<div class="box green"><small>📈 BÉNÉFICE</small><b id="benef">0</b></div>
-<div class="box orange"><small>📅 Vendu Aujourd'hui</small><b id="today">0</b></div>
-<div class="box red"><small>👥 Dettes Clients</small><b id="dettesT">0</b></div>
-</div>
-
-<div class="tabs">
-<button onclick="show('stock')" id="t-stock" class="active">📦 Stock</button>
-<button onclick="show('vente')" id="t-vente">🛒 Vente</button>
-<button onclick="show('credit')" id="t-credit">👥 Crédit</button>
-<button onclick="show('depense')" id="t-depense">💸 Dépense</button>
-<button onclick="show('histo')" id="t-histo">📋 Historique</button>
-</div>
-
-<div id="stock">
-<div class="card">
-<h3>+ Ajouter Marchandise</h3>
-<input id="nom" placeholder="Nom produit ex: T-shirt">
-<input id="achat" type="number" placeholder="Prix d'achat FCFA">
-<input id="venteP" type="number" placeholder="Prix de vente FCFA">
-<input id="qte" type="number" placeholder="Quantité">
-<button class="btn" onclick="ajouterProduit()">Ajouter au Stock</button>
-</div>
-<input id="search" placeholder="🔍 Rechercher un produit..." oninput="afficher()">
-<div id="listeStock"></div>
-</div>
-
-<div id="vente" style="display:none">
-<div class="card">
-<h3>Enregistrer une Vente</h3>
-<select id="selectProduit"></select>
-<input id="qteVente" type="number" value="1" placeholder="Quantité">
-<select id="typeVente"><option value="cash">💵 Payé Cash</option><option value="credit">👥 Vente à Crédit</option></select>
-<input id="nomClient" placeholder="Nom du client (si crédit)">
-<button class="btn btn-green" onclick="vendre()">✅ Valider Vente</button>
-</div>
-<div id="listeVentes"></div>
-</div>
-
-<div id="credit" style="display:none">
-<div class="card"><h3>👥 Clients qui doivent</h3><p style="opacity:.7;font-size:13px">Quand un client paie sa dette, clique sur PAYÉ</p></div>
-<div id="listeCredit"></div>
-</div>
-
-<div id="depense" style="display:none">
-<div class="card">
-<h3>Ajouter Dépense</h3>
-<input id="nomDep" placeholder="Ex: Transport, Loyer, Publicité, Nourriture">
-<input id="montantDep" type="number" placeholder="Montant FCFA">
-<button class="btn btn-red" onclick="ajouterDepense()">+ Ajouter Dépense</button>
-</div>
-<div id="listeDep"></div>
-</div>
-
-<div id="histo" style="display:none">
-<div class="card"><h3>📋 Tout l'historique</h3><p style="opacity:.7;font-size:13px">Ventes + Dépenses avec date et heure</p></div>
-<div id="listeHisto"></div>
-<button class="btn btn-red" onclick="resetAll()">🗑️ Tout Effacer - Nouveau Mois</button>
-</div>
-
-<p style="text-align:center;margin-top:20px;opacity:.6;font-size:13px">NEXORA BMG BUSINESS - WhatsApp: 069993293</p>
-
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f172a;color:#fff;padding-bottom:80px}
+header{background:#111827;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;color:#facc15;font-size:21px}header p{margin:2px;color:#aaa;font-size:12px}
+.search{margin:12px;background:#fff;border-radius:12px;display:flex;padding:9px}
+.search input{flex:1;border:0;outline:0;font-size:16px;color:#111}
+.tabs{display:flex;gap:6px;overflow:auto;padding:0 10px;padding-bottom:8px}
+.tabs button{flex:1;min-width:100px;border:0;padding:10px;border-radius:10px;background:#1e293b;color:#fff;white-space:nowrap}
+.tabs button.active{background:#facc15;color:#000;font-weight:bold}
+.card{background:#1e293b;margin:12px;border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#0f172a;padding:12px;border-radius:12px;text-align:center}.box b{font-size:18px;color:#facc15}.box small{color:#aaa}
+input,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:0;font-size:15px}
+.btn{background:#facc15;border:0;padding:12px;width:100%;border-radius:10px;font-weight:bold;font-size:16px;margin:4px 0;cursor:pointer}
+.btn3{background:#25D366;color:#fff}
+.item{background:#0f172a;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px}
+.item small{color:#aaa}.del{background:#ef4444;color:#fff;border:0;padding:6px 10px;border-radius:8px}
+h3{margin:5px 0;color:#facc15}video{width:100%;border-radius:12px;background:#000}
+img.photo{width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px solid #facc15}
+.lock{position:fixed;inset:0;background:#0f172a;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}.lock input{max-width:300px}
+.conv-result{background:#0f172a;padding:18px;border-radius:12px;text-align:center;margin:10px 0}.conv-result b{font-size:26px;color:#22c55e}
+</style></head><body>
+<div id="lock" class="lock"><h1 style="color:#facc15">NEXORA-BMG-BUSINESS</h1><p>Code pour ouvrir</p><input id="pin" type="password" placeholder="Code : 1234"><button class="btn" style="max-width:300px" onclick="unlock()">🔓 Ouvrir</button></div>
+<header><h1>NEXORA-BMG-BUSINESS</h1><p>Scanner • Photo • Convertisseur • Gestion complète</p></header>
+<div class="search"><span>🔍&nbsp;</span><input id="search" placeholder="Rechercher partout..." oninput="render()"></div>
+<div style="text-align:center"><span id="curBiz" style="color:#facc15;font-size:13px"></span></div>
+<div class="tabs" id="tabs"></div><div id="content"></div>
 <script>
-let produits=JSON.parse(localStorage.getItem('p')||'[]');
-let ventes=JSON.parse(localStorage.getItem('v')||'[]');
-let depenses=JSON.parse(localStorage.getItem('d')||'[]');
-let credits=JSON.parse(localStorage.getItem('c')||'[]');
-function save(){localStorage.setItem('p',JSON.stringify(produits));localStorage.setItem('v',JSON.stringify(ventes));localStorage.setItem('d',JSON.stringify(depenses));localStorage.setItem('c',JSON.stringify(credits));afficher();}
-function show(id){['stock','vente','credit','depense','histo'].forEach(x=>{document.getElementById(x).style.display=x==id?'block':'none';document.getElementById('t-'+x).classList.toggle('active',x==id)});}
-function ajouterProduit(){let n=document.getElementById('nom').value,a=+document.getElementById('achat').value,v=+document.getElementById('venteP').value,q=+document.getElementById('qte').value;if(!n||!a||!v||!q)return alert('Remplis tout !');produits.push({nom:n,achat:a,vente:v,qte:q});document.getElementById('nom').value='';document.getElementById('achat').value='';document.getElementById('venteP').value='';document.getElementById('qte').value='';save();}
-function vendre(){let i=document.getElementById('selectProduit').value,q=+document.getElementById('qteVente').value,type=document.getElementById('typeVente').value,client=document.getElementById('nomClient').value;if(produits[i].qte<q)return alert('Stock insuffisant !');produits[i].qte-=q;let mont=produits[i].vente*q;let date=new Date().toLocaleString();ventes.push({nom:produits[i].nom,montant:mont,qte:q,date:date});if(type=='credit'){if(!client) client='Client inconnu';credits.push({nom:client,produit:produits[i].nom,montant:mont,date:date});}document.getElementById('nomClient').value='';save();alert(type=='credit'?'Vente à crédit enregistrée !':'Vente enregistrée !');}
-function ajouterDepense(){let n=document.getElementById('nomDep').value,m=+document.getElementById('montantDep').value;if(!n||!m)return alert('Remplis tout !');depenses.push({nom:n,montant:m,date:new Date().toLocaleString()});document.getElementById('nomDep').value='';document.getElementById('montantDep').value='';save();}
-function sup(i,t){if(t=='p')produits.splice(i,1);if(t=='d')depenses.splice(i,1);if(t=='c')credits.splice(i,1);save();}
-function payerDette(i){let c=credits[i];ventes.push({nom:c.produit+' (Dette payée par '+c.nom+')',montant:c.montant,qte:1,date:new Date().toLocaleString()});credits.splice(i,1);save();alert('Dette payée !');}
-function resetAll(){if(confirm('Tu veux vraiment tout effacer ?')){produits=[];ventes=[];depenses=[];credits=[];save();}}
-function afficher(){
-let search=(document.getElementById('search')?.value||'').toLowerCase();
-let invest=produits.reduce((s,p)=>s+p.achat*p.qte,0);
-let totalV=ventes.reduce((s,v)=>s+v.montant,0);
-let totalD=depenses.reduce((s,d)=>s+d.montant,0);
-let totalC=credits.reduce((s,c)=>s+c.montant,0);
-let todayStr=new Date().toLocaleDateString();
-let todayV=ventes.filter(v=>v.date.includes(todayStr)).reduce((s,v)=>s+v.montant,0);
-document.getElementById('invest').innerText=invest.toLocaleString()+' FCFA';
-document.getElementById('ventesT').innerText=totalV.toLocaleString()+' FCFA';
-document.getElementById('depT').innerText=totalD.toLocaleString()+' FCFA';
-document.getElementById('benef').innerText=(totalV-totalD).toLocaleString()+' FCFA';
-document.getElementById('today').innerText=todayV.toLocaleString()+' FCFA';
-document.getElementById('dettesT').innerText=totalC.toLocaleString()+' FCFA';
-let faibles=produits.filter(p=>p.qte<=3);
-document.getElementById('alerteStock').innerHTML=faibles.length?`<div class="alert">⚠️ ATTENTION STOCK FAIBLE : ${faibles.map(p=>p.nom+' ('+p.qte+')').join(', ')}</div>`:'';
-let filt=produits.filter(p=>p.nom.toLowerCase().includes(search));
-document.getElementById('listeStock').innerHTML=filt.map((p,i)=>{let idx=produits.indexOf(p);let benefUnit=p.vente-p.achat;return `<div class="item"><div><b>${p.nom} ${p.qte<=3?'<span class="badge">STOCK FAIBLE</span>':''}</b><br><small>Achat: ${p.achat} | Vente: ${p.vente} | Bénéfice/unité: +${benefUnit} FCFA | Stock: ${p.qte}</small></div><button class="del" onclick="sup(${idx},'p')">X</button></div>`}).join('')||'<p style="text-align:center;opacity:.6">Aucun produit</p>';
-document.getElementById('selectProduit').innerHTML=produits.map((p,i)=>`<option value="${i}">${p.nom} - ${p.vente} FCFA (Stock: ${p.qte})</option>`).join('');
-document.getElementById('listeVentes').innerHTML=ventes.slice().reverse().slice(0,10).map(v=>`<div class="item"><div><b>${v.nom} x${v.qte}</b><br><small>${v.date}</small></div><b style="color:#22c55e">+${v.montant} FCFA</b></div>`).join('')||'<p style="text-align:center;opacity:.6">Aucune vente</p>';
-document.getElementById('listeCredit').innerHTML=credits.map((c,i)=>`<div class="item"><div><b>${c.nom}</b><br><small>${c.produit} - ${c.date}</small></div><div><b style="color:#f59e0b">${c.montant} FCFA</b><button class="pay" onclick="payerDette(${i})">PAYÉ</button><button class="del" onclick="sup(${i},'c')">X</button></div></div>`).join('')||'<p style="text-align:center;opacity:.6">Aucune dette, super !</p>';
-document.getElementById('listeDep').innerHTML=depenses.map((d,i)=>`<div class="item"><div><b>${d.nom}</b><br><small>${d.date}</small></div><div><b style="color:#ef4444">-${d.montant} FCFA</b> <button class="del" onclick="sup(${i},'d')">X</button></div></div>`).join('')||'<p style="text-align:center;opacity:.6">Aucune dépense</p>';
-let histo=[...ventes.map(v=>({txt:v.nom+' x'+v.qte,amt:'+'+v.montant,date:v.date,ok:1})),...depenses.map(d=>({txt:d.nom,amt:'-'+d.montant,date:d.date,ok:0}))].sort((a,b)=>new Date(b.date)-new Date(a.date));
-document.getElementById('listeHisto').innerHTML=histo.map(h=>`<div class="item"><div><b>${h.txt}</b><br><small>${h.date}</small></div><b style="color:${h.ok?'#22c55e':'#ef4444'}">${h.amt} FCFA</b></div>`).join('')||'<p style="text-align:center;opacity:.6">Aucun historique</p>';
+let tabs=[['dash','📊 Dashboard'],['conv','💱 Convertisseur'],['scan','📷 Scanner'],['photo','📸 Photo Dette'],['ventes','🛒 Ventes'],['stock','📦 Stock'],['clients','👥 Clients'],['factures','🧾 Factures'],['dettes','💳 Dettes'],['dep','💸 Dépenses'],['caisse','💰 Caisse'],['employes','👨‍💼 Employés'],['four','🚚 Fournisseurs'],['cmd','📦 Commandes'],['agenda','📅 Agenda'],['compta','📈 Compta'],['param','⚙️ Paramètres']];
+let cur='dash', stream=null;
+// Taux par rapport à 1 USD - valeurs indicatives, tu peux changer dans Paramètres si besoin
+let RATES={"USD":1,"EUR":0.92,"CDF - Franc Congolais":2850,"FC - Franc CFA (XAF/XOF)":605,"NGN - Naira":1550,"KES - Shilling Kenya":130,"ZAR - Rand":18.5,"GHS - Cedi Ghana":15.5,"MAD - Dirham Maroc":10,"DZD - Dinar Algérie":132,"TND - Dinar Tunisie":3.1,"EGP - Livre Égypte":48,"ETB - Birr":118,"UGX - Shilling Ouganda":3850,"TZS - Shilling Tanzanie":2680,"ZMW - Kwacha Zambie":26,"AOA - Kwanza Angola":890,"MZN - Metical":63,"GBP - Livre Sterling":0.79,"CHF - Franc Suisse":0.88,"CAD - Dollar Canada":1.36,"AUD - Dollar Australie":1.52,"CNY - Yuan":7.25,"JPY - Yen":151,"INR - Roupie Inde":83,"BRL - Real Brésil":5.05,"MXN - Peso Mexique":17,"RUB - Rouble":90,"TRY - Livre Turque":32,"AED - Dirham UAE":3.67,"SAR - Riyal Saoudien":3.75,"QAR - Riyal Qatar":3.64,"KWD - Dinar Koweit":0.31,"KRW - Won Corée":1370,"THB - Baht":35,"IDR - Roupie Indonésie":15600,"MYR - Ringgit":4.7,"SGD - Dollar Singapour":1.35,"PHP - Peso Philippines":56,"VND - Dong Vietnam":24500,"PKR - Roupie Pakistan":278,"BDT - Taka":110,"UAH - Hryvnia":39,"PLN - Zloty":4,"SEK - Couronne Suède":10.4,"NOK - Couronne Norvège":10.5,"DKK - Couronne Danemark":6.85,"CZK - Couronne Tchèque":23,"HUF - Forint":360,"ILS - Shekel":3.7,"IRR - Rial Iran":42000};
+let D=JSON.parse(localStorage.getItem('nexoraULTIME3')||'{"ventes":[],"stock":[],"clients":[],"factures":[],"dettes":[],"dep":[],"employes":[],"four":[],"cmd":[],"agenda":[],"photos":[],"caisse":0,"biz":"BMG 1","pin":"1234"}');
+function save(){localStorage.setItem('nexoraULTIME3',JSON.stringify(D));render()}
+function show(t){cur=t;stopScan();render()}
+function q(){return (document.getElementById('search').value||'').toLowerCase()}
+function f(a){let s=q();return !s||JSON.stringify(a).toLowerCase().includes(s)}
+function unlock(){if(pin.value===D.pin)lock.style.display='none';else alert('Mauvais code ! 1234')}
+function add(type,fields){let o={};for(let id of fields){let e=document.getElementById(id);o[id]=e.value;if(id.includes('Mont')||id.includes('Prix')||id.includes('Qte')||id.includes('Salaire')||id.includes('Dette'))o[id]=+e.value||0;e.value=''}o.date=new Date().toLocaleDateString();D[type].unshift(o);if(type==='ventes')D.caisse+=o.vMont||0;if(type==='dep')D.caisse-=o.dMont||0;save();alert('✅ Enregistré !')}
+function del(t,i){if(confirm('Supprimer ?')){D[t].splice(i,1);save()}}
+function wa(txt){window.open('https://wa.me/?text='+encodeURIComponent(txt))}
+function rapport(){let v=D.ventes.reduce((s,x)=>s+(x.vMont||0),0),d=D.dep.reduce((s,x)=>s+(x.dMont||0),0);wa('📊 RAPPORT NEXORA-BMG-BUSINESS - '+D.biz+'\nVentes: '+v+' FC\nDépenses: '+d+' FC\nBénéfice: '+(v-d)+' FC\nCaisse: '+D.caisse+' FC')}
+function convert(){let m=+document.getElementById('convMont').value||0;let from=document.getElementById('convFrom').value;let to=document.getElementById('convTo').value;let usd=m/RATES[from];let res=usd*RATES[to];document.getElementById('convRes').innerHTML=`<b>${m.toLocaleString()} ${from}</b><br>=<br><b>${res.toLocaleString(undefined,{maximumFractionDigits:2})} ${to}</b><br><small style="color:#aaa">Taux indicatif • 1 USD = ${RATES[to]} ${to}</small>`}
+function swapConv(){let a=document.getElementById('convFrom'),b=document.getElementById('convTo');let t=a.value;a.value=b.value;b.value=t;convert()}
+async function startScan(){try{let v=document.getElementById('cam');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;v.play();alert('Pointe vers le code-barres');if('BarcodeDetector' in window){let det=new BarcodeDetector();let iv=setInterval(async()=>{try{let codes=await det.detect(v);if(codes.length){document.getElementById('scanResult').value=codes[0].rawValue;document.getElementById('scanMsg').innerText='✅ Code : '+codes[0].rawValue;stopScan();clearInterval(iv)}}catch(e){}},1000)}}catch(e){alert('Caméra non autorisée. Tape le code à la main.')}}
+function stopScan(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function useScan(){let code=document.getElementById('scanResult').value;if(!code)return alert('Scanne d’abord');document.getElementById('sNom').value='Produit scanné : '+code;show('stock')}
+function takePhoto(input){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=e=>{let nom=document.getElementById('pNom').value||'Client';let montant=document.getElementById('pMont').value||0;D.photos.unshift({nom,montant,img:e.target.result,date:new Date().toLocaleDateString()});D.dettes.unshift({dtNom:nom,dtMont:+montant,dtType:'On me doit - AVEC PHOTO'});save();alert('📸 Photo + dette enregistrée')};r.readAsDataURL(file)}
+function render(){
+document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${cur===t[0]?'active':''}" onclick="show('${t[0]}')">${t[1]}</button>`).join('');
+let v=D.ventes.reduce((s,x)=>s+(x.vMont||0),0), d=D.dep.reduce((s,x)=>s+(x.dMont||0),0);
+document.getElementById('curBiz').innerText='🏢 '+D.biz+' • Caisse: '+D.caisse+' FC';
+let c=document.getElementById('content');
+let list=(arr,html)=>arr.filter(f).map(html).join('')||'<p style="color:#aaa">Aucun résultat</p>';
+let inp=(id,ph,type='text')=>`<input id="${id}" type="${type}" placeholder="${ph}">`;
+let opts=Object.keys(RATES).map(k=>`<option>${k}</option>`).join('');
+if(cur==='dash')c.innerHTML=`<div class=card><h3>📊 Dashboard - ${D.biz}</h3><div class=grid><div class=box><small>Ventes</small><br><b>${v} FC</b></div><div class=box><small>Dépenses</small><br><b>${d} FC</b></div><div class=box><small>Bénéfice</small><br><b>${v-d} FC</b></div><div class=box><small>Caisse</small><br><b>${D.caisse} FC</b></div></div><p>📷 Photos: ${D.photos.length} • Clients: ${D.clients.length} • Stock: ${D.stock.length}</p><button class=btn onclick="show('conv')">💱 Convertir une monnaie</button><button class=btn onclick="show('scan')">📷 Scanner colis / produit</button><button class=btn onclick="show('photo')">📸 Photo dette</button><button class=btn onclick="rapport()">📄 Rapport WhatsApp</button></div>`;
+if(cur==='conv')c.innerHTML=`<div class=card><h3>💱 Convertisseur de Monnaie - TOUTES les monnaies</h3><p style="color:#aaa;font-size:13px">Ex: Un client paie en Dollar, tu veux savoir combien ça fait en Franc Congolais ? Tape, ça convertit tout seul.</p><label>Montant</label>${inp('convMont','Ex: 100','number')}<label>De :</label><select id="convFrom" onchange="convert()">${opts}</select><button class=btn style="background:#3b82f6;color:#fff" onclick="swapConv()">⇅ Inverser ↔</button><label>Vers :</label><select id="convTo" onchange="convert()">${opts}</select><div class=conv-result id="convRes"><b>Entre un montant</b></div><button class=btn onclick="convert()">💱 Convertir</button><button class=btn3 style="width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold" onclick="wa('💱 Conversion NEXORA-BMG-BUSINESS: '+document.getElementById('convRes').innerText)">📱 Envoyer résultat sur WhatsApp</button><p style="color:#aaa;font-size:12px">Monnaies incluses: USD, EUR, CDF, FCFA (XAF/XOF), Naira, Rand, Cedi, Dirham, Dinar, Livre, Yen, Yuan, Roupie, Real, Peso, Rouble, etc. • Taux indicatifs, vérifie le taux du jour pour les gros montants.</p></div>`;
+if(cur==='scan')c.innerHTML=`<div class=card><h3>📷 Scanner Colis / Ticket / Produit</h3><video id="cam" playsinline></video><button class=btn onclick="startScan()">📷 Ouvrir Caméra</button><button class=btn style="background:#ef4444;color:#fff" onclick="stopScan()">⏹️ Fermer</button>${inp('scanResult','Ou tape le code à la main')}<p id="scanMsg" style="color:#22c55e"></p><button class=btn onclick="useScan()">✅ Utiliser dans Stock</button></div>`;
+if(cur==='photo')c.innerHTML=`<div class=card><h3>📸 Photo Preuve - Dette</h3><p style="color:#aaa;font-size:13px">Personne achète à crédit ? Prends sa photo + nom + montant. C’est ta preuve.</p>${inp('pNom','Nom de la personne')}${inp('pMont','Montant dette FC','number')}<label style="display:block;background:#3b82f6;padding:14px;border-radius:10px;text-align:center;font-weight:bold;margin:8px 0">📸 PRENDRE LA PHOTO<input type="file" accept="image/*" capture="camera" style="display:none" onchange="takePhoto(this)"></label>${list(D.photos,(x,i)=>`<div class=item><div style="display:flex;gap:10px;align-items:center"><img class=photo src="${x.img}"><div><b>${x.nom}</b><br><small>Dette: ${x.montant} FC • ${x.date}</small></div></div><button class=del onclick="del('photos',${i})">X</button></div>`)}</div>`;
+if(cur==='ventes')c.innerHTML=`<div class=card><h3>🛒 Vente</h3>${inp('vProd','Produit')}${inp('vMont','Montant FC','number')}${inp('vClient','Client')}<button class=btn onclick="add('ventes',['vProd','vMont','vClient'])">✅ Enregistrer</button>${list(D.ventes,(x,i)=>`<div class=item><div><b>${x.vProd}</b><br><small>${x.vClient} • ${x.date}</small></div><b>${x.vMont} FC</b></div>`)}</div>`;
+if(cur==='stock')c.innerHTML=`<div class=card><h3>📦 Stock</h3>${inp('sNom','Nom / Code scanné')}${inp('sQte','Quantité','number')}${inp('sPrix','Prix FC','number')}<button class=btn onclick="add('stock',['sNom','sQte','sPrix'])">📦 Ajouter</button>${list(D.stock,(x,i)=>`<div class=item><div><b>${x.sNom}</b><br><small>Qté: ${x.sQte} • ${x.sPrix} FC</small></div><button class=del onclick="del('stock',${i})">X</button></div>`)}</div>`;
+if(cur==='clients')c.innerHTML=`<div class=card><h3>👥 Clients</h3>${inp('cNom','Nom')}${inp('cTel','Téléphone')}${inp('cDette','Dette FC','number')}<button class=btn onclick="add('clients',['cNom','cTel','cDette'])">👥 Ajouter</button>${list(D.clients,(x,i)=>`<div class=item><div><b>${x.cNom}</b><br><small>${x.cTel} • Dette: ${x.cDette} FC</small></div><button class=del onclick="del('clients',${i})">X</button></div>`)}</div>`;
+if(cur==='factures')c.innerHTML=`<div class=card><h3>🧾 Facture</h3>${inp('fClient','Client')}${inp('fProd','Produit')}${inp('fMont','Montant FC','number')}<button class=btn onclick="add('factures',['fClient','fProd','fMont'])">🧾 Créer</button>${list(D.factures,(x,i)=>`<div class=item><div><b>${x.fClient}</b><br><small>${x.fProd} • ${x.fMont} FC</small></div><button class=btn3 style="width:auto;padding:8px;border:0;border-radius:8px" onclick="wa('FACTURE NEXORA-BMG-BUSINESS\\nClient: ${x.fClient}\\nProduit: ${x.fProd}\\nMontant: ${x.fMont} FC')">WhatsApp</button></div>`)}</div>`;
+if(cur==='dettes')c.innerHTML=`<div class=card><h3>💳 Dettes</h3>${inp('dtNom','Qui ?')}${inp('dtMont','Montant FC','number')}<select id="dtType"><option>On me doit</option><option>Je dois</option></select><button class=btn onclick="add('dettes',['dtNom','dtMont','dtType'])">💳 Enregistrer</button>${list(D.dettes,(x,i)=>`<div class=item><div><b>${x.dtNom}</b><br><small>${x.dtType}</small></div><b>${x.dtMont} FC</b></div>`)}</div>`;
+if(cur==='dep')c.innerHTML=`<div class=card><h3>💸 Dépense</h3>${inp('dNom','Ex: Transport')}${inp('dMont','Montant FC','number')}<button class=btn onclick="add('dep',['dNom','dMont'])">💸 Enregistrer</button>${list(D.dep,(x,i)=>`<div class=item><div><b>${x.dNom}</b></div><b>${x.dMont} FC</b></div>`)}</div>`;
+if(cur==='caisse')c.innerHTML=`<div class=card><h3>💰 Caisse</h3><div class=box><b style="font-size:28px">${D.caisse} FC</b></div><button class=btn onclick="let m=+prompt('Ajouter combien ?');if(m){D.caisse+=m;save()}">➕ Ajouter</button><button class=btn style="background:#ef4444;color:#fff" onclick="let m=+prompt('Retirer combien ?');if(m){D.caisse-=m;save()}">➖ Retirer</button></div>`;
+if(cur==='employes')c.innerHTML=`<div class=card><h3>👨‍💼 Employés</h3>${inp('eNom','Nom')}${inp('ePoste','Poste')}${inp('eSalaire','Salaire FC','number')}<button class=btn onclick="add('employes',['eNom','ePoste','eSalaire'])">Ajouter</button>${list(D.employes,(x,i)=>`<div class=item><div><b>${x.eNom}</b><br><small>${x.ePoste} • ${x.eSalaire} FC</small></div><button class=del onclick="del('employes',${i})">X</button></div>`)}</div>`;
+if(cur==='four')c.innerHTML=`<div class=card><h3>🚚 Fournisseurs</h3>${inp('foNom','Nom')}${inp('foProd','Produit')}${inp('foTel','Téléphone')}<button class=btn onclick="add('four',['foNom','foProd','foTel'])">Ajouter</button>${list(D.four,(x,i)=>`<div class=item><div><b>${x.foNom}</b><br><small>${x.foProd}</small></div><button class=del onclick="del('four',${i})">X</button></div>`)}</div>`;
+if(cur==='cmd')c.innerHTML=`<div class=card><h3>📦 Commandes</h3>${inp('cmProd','Produit')}${inp('cmQte','Quantité','number')}<select id="cmStat"><option>En attente</option><option>Livrée</option></select><button class=btn onclick="add('cmd',['cmProd','cmQte','cmStat'])">Enregistrer</button>${list(D.cmd,(x,i)=>`<div class=item><div><b>${x.cmProd}</b><br><small>${x.cmStat}</small></div><button class=del onclick="del('cmd',${i})">X</button></div>`)}</div>`;
+if(cur==='agenda')c.innerHTML=`<div class=card><h3>📅 Agenda</h3>${inp('aNom','Avec qui ?')}${inp('aDate','Date / Heure')}${inp('aNote','Note')}<button class=btn onclick="add('agenda',['aNom','aDate','aNote'])">Ajouter</button>${list(D.agenda,(x,i)=>`<div class=item><div><b>${x.aNom}</b><br><small>${x.aDate} • ${x.aNote}</small></div><button class=del onclick="del('agenda',${i})">X</button></div>`)}</div>`;
+if(cur==='compta')c.innerHTML=`<div class=card><h3>📈 Compta</h3><p>Entrées: <b style="color:#22c55e">${v} FC</b></p><p>Sorties: <b style="color:#ef4444">${d} FC</b></p><p>Bénéfice: <b style="color:#facc15">${v-d} FC</b></p><button class=btn onclick="rapport()">📄 Rapport WhatsApp</button></div>`;
+if(cur==='param')c.innerHTML=`<div class=card><h3>⚙️ Paramètres</h3><p>Entreprise: <b>${D.biz}</b></p><button class=btn onclick="let n=prompt('Nom entreprise ?',D.biz);if(n){D.biz=n;save()}">🏢 Changer entreprise</button>${inp('newPin','Nouveau code')}<button class=btn onclick="if(newPin.value){D.pin=newPin.value;save();alert('Code changé !')}">🔒 Changer code</button><button class=btn style="background:#ef4444;color:#fff" onclick="if(confirm('Tout effacer ?')){localStorage.removeItem('nexoraULTIME3');location.reload()}">🗑️ Tout effacer</button></div>`;
 }
-afficher();
-</script>
-</body>
-</html>
+render();
+</script></body></html>
