@@ -1,27 +1,25 @@
 {
   "name": "NEXORA-BMG-BUSINESS",
   "short_name": "NEXORA-BMG",
-  "description": "Gérez ventes, stock, dettes et caisse. Tout ton business dans ta poche.",
-  "lang": "fr",
+  "description": "Application de gestion commerciale NEXORA-BMG-BUSINESS",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
+  "background_color": "#0a1f44",
   "theme_color": "#facc15",
-  "categories": ["business", "finance"],
   "icons": [
     {
-      "src": "IMG-20261222-WA6545~2.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "src": "icône-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "IMG-20261222-WA6545~2.jpg",
+      "src": "icône-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "maskable"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
